@@ -20,7 +20,7 @@ const DEFAULT_DAYS=[
  {id:'g1',name:'G1 · Spinta: petto, spalle e tricipiti (60\')',ex:[
   {id:'e11',n:'Panca inclinata con manubri',s:4,r:'6-8',rest:120,note:'RIR 1-2. Scapole stabili, piedi saldi; discesa controllata fino a ROM confortevole.'},
   {id:'e12',n:'Chest press convergente',s:3,r:'8-10',rest:90,note:'8-10 ripetizioni, senza rimbalzo; fermati con 1-2 ripetizioni in riserva.'},
-  {id:'e13',n:'Alzate laterali ai cavi',s:4,r:'12-15',rest:60,note:'Guida il movimento con i gomiti; fermati circa all'altezza delle spalle, senza slancio.'},
+  {id:'e13',n:'Alzate laterali ai cavi',s:4,r:'12-15',rest:60,note:'Guida il movimento con i gomiti; fermati circa all’altezza delle spalle, senza slancio.'},
   {id:'e14',n:'Pushdown cavo con barra',s:3,r:'10-12',rest:60,note:'Gomiti vicini al busto; estendi senza muovere le spalle.'},
   {id:'e15',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Tapis roulant pend. 6-10% vel. 4.5-5 km/h o cyclette'}]},
  {id:'g2',name:'G2 · Trazione: schiena e bicipiti (60\')',ex:[
