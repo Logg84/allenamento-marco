@@ -1,0 +1,9 @@
+{
+  "appId": "it.marco.schedaallenamento",
+  "appName": "Allenamento Marco",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
