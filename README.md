@@ -1,15 +1,22 @@
 # Allenamento Marco
 
-Applicazione di allenamento offline per Android, basata sull'applicazione web originale e impacchettata con Capacitor.
+App Android offline per la gestione della scheda di allenamento.
 
-- Nome Android: **Allenamento Marco**
-- Application ID: `it.marco.schedaallenamento`
-- Dati: salvati localmente sul dispositivo tramite `localStorage`.
-- I vecchi dati non vengono importati: l'app parte con archivio allenamenti vuoto e scheda predefinita.
-- Build APK tramite GitHub Actions.
+- Nome: **Allenamento Marco**
+- Android application ID: `it.marco.schedaallenamento`
+- Sorgenti web usate da Capacitor: cartella `www/`
+- Dati degli allenamenti: salvati sul dispositivo; nessun vecchio archivio viene importato.
+- Illustrazioni: `www/exercises.svg` (SVG locale, disponibile anche offline).
 
-## Creazione APK
+## Compilare l'APK
 
-Ogni push sul branch `main` avvia la compilazione. È possibile avviarla anche manualmente dalla scheda **Actions**. Al termine, scaricare l'artefatto **Allenamento-Marco-debug-apk**.
+La compilazione è automatizzata con GitHub Actions e non richiede Android Studio né installazioni sul PC.
 
-L'APK debug è destinato all'installazione e ai test. Per la distribuzione pubblica su Play Store servirà successivamente una build firmata release.
+1. Aprire la scheda **Actions** della repository.
+2. Se richiesto, abilitare i workflow.
+3. Selezionare **Build Android APK** e premere **Run workflow**, oppure attendere il build automatico dopo un push su `main`.
+4. Aprire l'esecuzione completata e scaricare l'artefatto **Allenamento-Marco-debug-apk**.
+
+Il workflow genera un APK debug installabile per i test. Non è una build firmata per la pubblicazione su Play Store.
+
+La compilazione usa runner GitHub-hosted e installa Node, Java e le dipendenze durante il job. Non serve un file `package-lock.json` preesistente.
