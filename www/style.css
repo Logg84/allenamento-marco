@@ -89,3 +89,9 @@ main{padding-bottom:160px}
  .setRow{grid-template-columns:22px minmax(0,1fr) 20px minmax(0,1fr) 18px;gap:4px}
  .toolbar button{flex-basis:calc(50% - 8px);max-width:none}
 }
+
+/* Exercise diagrams: higher contrast and legible on phone */
+.exercise-thumb{flex:0 0 92px;width:92px;height:92px;min-width:92px;min-height:92px;border:1px solid #456071;background:#101d2a}
+.exercise-large{width:min(100%,420px);height:auto;max-height:62vh;object-fit:contain;background:#101d2a;border:1px solid #456071}
+.exercise-copy .name{line-height:1.25}
+@media(max-width:380px){.exercise-thumb{flex-basis:76px;width:76px;height:76px;min-width:76px;min-height:76px}}
