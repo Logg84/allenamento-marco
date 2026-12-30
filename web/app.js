@@ -180,5 +180,4 @@ function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el
 $('#dateInput').value=st.date;
 if(set.auto)$('#autoTgl').classList.add('on');
 tabs();list();
-if(st.ko)toast('⚠ Memoria non disponibile');
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(st.ko)toast('⚠ Memoria non disponibile');
