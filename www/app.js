@@ -13,30 +13,30 @@ function savedTick(){let el=$('#saveDot');if(!el){el=document.createElement('spa
  el.textContent='✓ '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));savedTick()}catch(e){toast('Salvataggio fallito: memoria non disponibile')}};
 
-const EXERCISE_ART={"e11":"e11","e12":"e12","e13":"e13","e14":"e14","e15":"e15","e21":"e21","e22":"e22","e23":"e23","e24":"e24","e25":"e25","e31":"e31","e32":"e32","e33":"e33","e34":"e34","e35":"e35","e36":"e36","e41":"e41","e42":"e42","e43":"e43","e44":"e44","e45":"e45","e46":"e46"};
+const EXERCISE_ART={"e11":"e11","e12":"e12","e13":"e13","e14":"e14","e15":"e15","e21":"e21","e22":"e22","e23":"e23","e24":"e24","e25":"e25","e31":"e31","e32":"e32","e37":"e37","e33":"e33","e34":"e34","e35":"e35","e36":"e36","e41":"e41","e42":"e42","e43":"e43","e44":"e44","e45":"e45","e46":"e46"};
 function exerciseArt(e){return EXERCISE_ART[e.id]||'e12'}
 
 const DEFAULT_DAYS=[
- {id:'g1',name:'G1 · Petto & Spalle (60\')',ex:[
+ {id:'g1',name:'G1 · Spinta: petto, spalle e tricipiti (60\')',ex:[
   {id:'e11',n:'Panca inclinata con manubri',s:4,r:'6-8',rest:120,note:'RIR 1-2. Scapole stabili, piedi saldi; discesa controllata fino a ROM confortevole.'},
   {id:'e12',n:'Chest press convergente',s:3,r:'8-10',rest:90,note:'8-10 ripetizioni, senza rimbalzo; fermati con 1-2 ripetizioni in riserva.'},
   {id:'e13',n:'Alzate laterali ai cavi',s:4,r:'12-15',rest:60,note:'Guida il movimento con i gomiti; fermati circa all'altezza delle spalle, senza slancio.'},
   {id:'e14',n:'Pushdown cavo con barra',s:3,r:'10-12',rest:60,note:'Gomiti vicini al busto; estendi senza muovere le spalle.'},
   {id:'e15',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Tapis roulant pend. 6-10% vel. 4.5-5 km/h o cyclette'}]},
- {id:'g2',name:'G2 · Schiena & Post. (60\')',ex:[
+ {id:'g2',name:'G2 · Trazione: schiena e bicipiti (60\')',ex:[
   {id:'e21',n:'Lat machine presa neutra',s:4,r:'6-8',rest:120,note:'Tira i gomiti verso il basso; evita di oscillare e non trasformarla in un rematore.'},
   {id:'e22',n:'Rematore con petto supportato',s:3,r:'8-10',rest:90,note:'Tira verso il fianco, pausa breve; ritorno controllato in 2-3 secondi.'},
   {id:'e23',n:'Reverse pec deck',s:4,r:'15-20',rest:60,note:'Apri le braccia senza inarcare la schiena; carico leggero e controllo.'},
   {id:'e24',n:'Curl manubri su panca inclinata',s:3,r:'8-12',rest:60,note:'Braccia ferme, estendi bene in basso senza forzare il gomito.'},
   {id:'e25',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Ritmo costante moderato (LISS)'}]},
- {id:'g3',name:'G3 · Gambe & Core (60\')',ex:[
+ {id:'g3',name:'G3 · Gambe e core (60\')',ex:[
   {id:'e31',n:'Hack squat',s:4,r:'6-8',rest:120,note:'Scendi fin dove mantieni bacino e schiena aderenti allo schienale.'},
-  {id:'e32',n:'Stacco rumeno con manubri',s:3,r:'10-12',rest:90,note:'Spingi indietro il bacino, ginocchia morbide; manubri vicini alle gambe e schiena neutra. Fermati quando senti allungare i femorali.'},
+  {id:'e37',n:'Stacco rumeno con manubri',s:3,r:'10-12',rest:90,note:'Spingi indietro il bacino, ginocchia morbide; manubri vicini alle gambe e schiena neutra. Fermati quando senti allungare i femorali.'},
   {id:'e33',n:'Leg curl seduto',s:3,r:'10-12',rest:75,note:'Bacino fermo; fletti le ginocchia senza slancio e controlla il ritorno.'},
   {id:'e34',n:'Calf machine in piedi',s:3,r:'12-15',rest:60,note:'ROM completo e controllato; breve pausa in allungamento e in contrazione.'},
   {id:'e35',n:'Crunch al cavo alto',s:3,r:'12-15',rest:45,note:'Avvicina coste e bacino; non tirare con le braccia.'},
   {id:'e36',n:'Cardio · Cyclette defaticante',s:1,r:'10 min',rest:60,note:'Ritmo leggero per sciogliere le gambe'}]},
- {id:'g4',name:'G4 · Spalle 3D & Petto (60\')',ex:[
+ {id:'g4',name:'G4 · Parte superiore B (60\')',ex:[
   {id:'e41',n:'Shoulder press machine',s:4,r:'6-8',rest:120,note:'Schiena appoggiata, addome attivo; non inarcare per superare il punto difficile.'},
   {id:'e42',n:'Alzate laterali con manubri',s:4,r:'12-15',rest:60,note:'Gomiti morbidi, salita controllata; evita slancio e shrug.'},
   {id:'e43',n:'Panca piana con manubri',s:3,r:'8-10',rest:90,note:'Seconda esposizione del petto: scapole stabili e traiettoria controllata.'},
