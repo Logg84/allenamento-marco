@@ -36,13 +36,13 @@ const DEFAULT_DAYS=[
   {id:'e34',n:'Calf machine in piedi',s:3,r:'12-15',rest:60,note:'ROM completo e controllato; breve pausa in allungamento e in contrazione.'},
   {id:'e35',n:'Crunch al cavo alto',s:3,r:'12-15',rest:45,note:'Avvicina coste e bacino; non tirare con le braccia.'},
   {id:'e36',n:'Cardio · Cyclette defaticante',s:1,r:'10 min',rest:60,note:'Ritmo leggero per sciogliere le gambe'}]},
- {id:'g4',name:'G4 · Parte superiore B + richiamo quadricipiti (60\')',ex:[
+ {id:'g4',name:'G4 · Parte superiore B + richiamo gambe (60\')',ex:[
   {id:'e41',n:'Shoulder press machine',s:4,r:'6-8',rest:120,note:'Schiena appoggiata, addome attivo; non inarcare per superare il punto difficile.'},
-  {id:'e42',n:'Pullover ai cavi a braccia tese',s:4,r:'12-15',rest:60,note:'Gomiti leggermente flessi e fermi; porta le mani verso le cosce senza oscillare con il busto.'},
+  {id:'e42',n:'Leg extension',s:4,r:'12-15',rest:60,note:'Schiena appoggiata; estendi le ginocchia senza slancio e controlla la discesa. Non forzare l’estensione se dà fastidio.'},
   {id:'e43',n:'Panca piana con manubri',s:3,r:'8-10',rest:90,note:'Seconda esposizione del petto: scapole stabili e traiettoria controllata.'},
-  {id:'e44',n:'Face pull ai cavi con corda',s:3,r:'15',rest:45,note:'Tira la corda verso fronte/occhi, gomiti aperti; termina con rotazione esterna senza inarcare.'},
+  {id:'e44',n:'Pullover ai cavi a braccia tese',s:3,r:'15',rest:45,note:'Gomiti leggermente flessi e fermi; porta le mani verso le cosce senza oscillare con il busto.'},
   {id:'e45',n:'Superset: curl martello + estensioni tricipiti sopra la testa al cavo',s:3,r:'10-12',rest:60,note:'Alterna i due esercizi senza slancio; nell'estensione mantieni i gomiti orientati in avanti.'},
-  {id:'e46',n:'Leg extension',s:3,r:'12-15',rest:60,note:'Schiena appoggiata; estendi le ginocchia senza slancio e controlla la discesa. Non forzare l’estensione se dà fastidio.'}]}
+  {id:'e46',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Tapis roulant pend. 6-10% vel. 4.5-5 km/h'}]}
 ];
 
 let days=rd(LS_D,null)||clone(DEFAULT_DAYS);
