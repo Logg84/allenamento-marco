@@ -13,6 +13,9 @@ function savedTick(){let el=$('#saveDot');if(!el){el=document.createElement('spa
  el.textContent='✓ '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));savedTick()}catch(e){toast('Salvataggio fallito: memoria non disponibile')}};
 
+const EXERCISE_ART={"e11":"e11","e12":"e12","e13":"e13","e14":"e14","e15":"e15","e21":"e21","e22":"e22","e23":"e23","e24":"e24","e25":"e25","e31":"e31","e32":"e32","e33":"e33","e34":"e34","e35":"e35","e36":"e36","e41":"e41","e42":"e42","e43":"e43","e44":"e44","e45":"e45","e46":"e46"};
+function exerciseArt(e){return EXERCISE_ART[e.id]||'e12'}
+
 const DEFAULT_DAYS=[
  {id:'g1',name:'G1 · Petto & Spalle (60\')',ex:[
   {id:'e11',n:'Panca inclinata bilanciere / manubri',s:4,r:'6-8',rest:120,note:'RIR 1-2 · Piano B: chest press inclinata'},
@@ -74,7 +77,7 @@ function list(){
    </div>
    <div class="edRow"><label class="grow">Note / Piano B<input class="wide" data-act="enote" data-i="${i}" value="${esc(e.note||'')}"></label></div>`;
   }else{
-   h+=`<div class="cardTop"><div><div class="name">${esc(e.n)}</div>
+   h+=`<div class="cardTop"><div class="exercise-info"><button class="exercise-thumb" data-act="img" data-i="${i}" aria-label="Apri illustrazione di ${esc(e.n)}"><svg viewBox="0 0 300 310" role="img"><use href="./exercises.svg#${exerciseArt(e)}"></use></svg></button><div class="exercise-copy"><div class="name">${esc(e.n)}</div>
    <div class="scheme">${e.s} × ${esc(e.r)} · rec ${fmt(e.rest)}</div>
    ${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div>
    <button class="rest" data-act="rest" data-i="${i}">⏱ ${fmt(e.rest)}</button></div>`;
@@ -116,6 +119,7 @@ document.addEventListener('click',ev=>{
  const a=b.dataset.act,d=days[st.d];
  if(a==='day'){st.d=+b.dataset.i;tabs();list()}
  else if(a==='rest'){const e=d.ex[+b.dataset.i];startT(e.rest,e.n)}
+ else if(a==='img'){const e=d.ex[+b.dataset.i];openOv(`<div class="sheet"><div class="sheetHead"><b>${esc(e.n)}</b><button class="ghost" data-act="closeOv">Chiudi</button></div><svg class="exercise-large" viewBox="0 0 300 310"><use href="./exercises.svg#${exerciseArt(e)}"></use></svg><p class="note">Illustrazione tecnica dimostrativa. Mantieni il controllo del movimento e segui le indicazioni del tuo programma.</p></div>`)}
  else if(a==='edit'){st.edit=!st.edit;b.classList.toggle('on',st.edit);b.textContent=st.edit?'✔ Fine modifica':'✎ Modifica';list()}
  else if(a==='add'){d.ex.push({id:'x'+Date.now(),n:'Nuovo esercizio',s:3,r:'10-12',rest:90,note:''});wr(LS_D,days);list()}
  else if(a==='del'){const i=+b.dataset.i;if(confirm('Eliminare "'+d.ex[i].n+'"?')){const id=d.ex[i].id;d.ex.splice(i,1);
