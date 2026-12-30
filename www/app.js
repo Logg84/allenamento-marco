@@ -13,7 +13,7 @@ function savedTick(){let el=$('#saveDot');if(!el){el=document.createElement('spa
  el.textContent='✓ '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));savedTick()}catch(e){toast('Salvataggio fallito: memoria non disponibile')}};
 
-const EXERCISE_ART={"e11":"e11","e12":"e12","e13":"e13","e14":"e14","e15":"e15","e21":"e21","e22":"e22","e23":"e23","e24":"e24","e25":"e25","e31":"e31","e32":"e32","e37":"e37","e33":"e33","e34":"e34","e35":"e35","e36":"e36","e41":"e41","e42":"e42","e43":"e43","e44":"e44","e45":"e45","e46":"e46"};
+const EXERCISE_ART={"e11":"e11","e12":"e12","e13":"e13","e14":"e14","e15":"e15","e21":"e21","e22":"e22","e23":"e23","e24":"e24","e25":"e25","e31":"e31","e37":"e37","e33":"e33","e34":"e34","e35":"e35","e36":"e36","e41":"e41","e42":"e42","e43":"e43","e44":"e44","e45":"e45","e46":"e46"};
 function exerciseArt(e){return EXERCISE_ART[e.id]||'e12'}
 
 const DEFAULT_DAYS=[
