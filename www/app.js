@@ -79,7 +79,7 @@ function list(){
   }else{
    h+=`<div class="cardTop"><div class="exercise-info"><button class="exercise-thumb" data-act="img" data-i="${i}" aria-label="Apri illustrazione di ${esc(e.n)}"><svg viewBox="0 0 300 310" role="img"><use href="./exercises.svg#${exerciseArt(e)}"></use></svg></button><div class="exercise-copy"><div class="name">${esc(e.n)}</div>
    <div class="scheme">${e.s} × ${esc(e.r)} · rec ${fmt(e.rest)}</div>
-   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div>
+   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div></div>
    <button class="rest" data-act="rest" data-i="${i}">⏱ ${fmt(e.rest)}</button></div>`;
   }
   h+=`<div>`;
