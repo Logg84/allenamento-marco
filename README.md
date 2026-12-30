@@ -28,9 +28,9 @@ La scheda predefinita è stata rivista mantenendo 4 giornate, 22 voci e gli stes
 - **G1 – Spinta:** petto, deltoidi laterali e tricipiti.
 - **G2 – Trazione:** dorsali, rematore, deltoidi posteriori e bicipiti.
 - **G3 – Gambe e core:** hack squat, stacco rumeno, leg curl, polpacci e addome.
-- **G4 – Parte superiore B:** seconda esposizione per petto, schiena, spalle e braccia.
+- **G4 – Parte superiore B:** richiamo per petto, dorsali, spalle, braccia e quadricipiti.
 
-La pressa è stata sostituita dallo stacco rumeno per introdurre un movimento di hip hinge e completare il lavoro della catena posteriore. Il pullover ai cavi nel quarto giorno aggiunge un secondo stimolo per i dorsali senza duplicare le alzate laterali. La panca piana è stata resa una scelta univoca (manubri), così come gli altri esercizi con alternative biomeccanicamente differenti.
+La pressa è stata sostituita dallo stacco rumeno per introdurre un movimento di hip hinge e completare il lavoro della catena posteriore. Il pullover ai cavi nel quarto giorno aggiunge un secondo stimolo per i dorsali; la leg extension aggiunge un richiamo per i quadricipiti. La panca piana è stata resa una scelta univoca (manubri), così come gli altri esercizi con alternative biomeccanicamente differenti.
 
 Le illustrazioni SVG sono state ridisegnate con attrezzi, posizioni e direzioni di movimento più riconoscibili; il tocco apre la versione ingrandita. Le indicazioni testuali sotto ogni esercizio descrivono i principali punti tecnici.
 
