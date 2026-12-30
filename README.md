@@ -20,3 +20,18 @@ La compilazione è automatizzata con GitHub Actions e non richiede Android Studi
 Il workflow genera un APK debug installabile per i test. Non è una build firmata per la pubblicazione su Play Store.
 
 La compilazione usa runner GitHub-hosted e installa Node, Java e le dipendenze durante il job. Non serve un file `package-lock.json` preesistente.
+
+## Revisione scheda allenamento
+
+La scheda predefinita è stata rivista mantenendo 4 giornate, 22 voci e gli stessi valori di serie, ripetizioni e recupero per gli esercizi mantenuti.
+
+- **G1 – Spinta:** petto, deltoidi laterali e tricipiti.
+- **G2 – Trazione:** dorsali, rematore, deltoidi posteriori e bicipiti.
+- **G3 – Gambe e core:** hack squat, stacco rumeno, leg curl, polpacci e addome.
+- **G4 – Parte superiore B:** seconda esposizione per petto, schiena, spalle e braccia.
+
+La pressa è stata sostituita dallo stacco rumeno per introdurre un movimento di hip hinge e completare il lavoro della catena posteriore. Il pullover ai cavi nel quarto giorno aggiunge un secondo stimolo per i dorsali senza duplicare le alzate laterali. La panca piana è stata resa una scelta univoca (manubri), così come gli altri esercizi con alternative biomeccanicamente differenti.
+
+Le illustrazioni SVG sono state ridisegnate con attrezzi, posizioni e direzioni di movimento più riconoscibili; il tocco apre la versione ingrandita. Le indicazioni testuali sotto ogni esercizio descrivono i principali punti tecnici.
+
+La nuova scheda usa una chiave locale versionata (scheda.marco.days.v3): al primo avvio della nuova versione viene caricata la scheda aggiornata. Lo storico dei carichi resta nella chiave separata e non viene cancellato.
