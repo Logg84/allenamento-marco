@@ -1,5 +1,5 @@
 'use strict';
-const LS_D='scheda.marco.days.v2',LS_L='scheda.marco.logs.v1',LS_S='scheda.marco.set.v1';
+const LS_D='scheda.marco.days.v3',LS_L='scheda.marco.logs.v1',LS_S='scheda.marco.set.v1';
 const $=s=>document.querySelector(s);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,30 +18,30 @@ function exerciseArt(e){return EXERCISE_ART[e.id]||'e12'}
 
 const DEFAULT_DAYS=[
  {id:'g1',name:'G1 · Petto & Spalle (60\')',ex:[
-  {id:'e11',n:'Panca inclinata bilanciere / manubri',s:4,r:'6-8',rest:120,note:'RIR 1-2 · Piano B: chest press inclinata'},
-  {id:'e12',n:'Chest press convergente',s:3,r:'8-10',rest:90,note:'Ultima serie: 1 drop set -20%'},
-  {id:'e13',n:'Alzate laterali ai cavi',s:4,r:'12-15',rest:60,note:'Ultima: myo-reps (3x3-5 rip, rec 20s)'},
-  {id:'e14',n:'Pushdown cavo con barra',s:3,r:'10-12',rest:60,note:'Gomiti fissi'},
+  {id:'e11',n:'Panca inclinata con manubri',s:4,r:'6-8',rest:120,note:'RIR 1-2. Scapole stabili, piedi saldi; discesa controllata fino a ROM confortevole.'},
+  {id:'e12',n:'Chest press convergente',s:3,r:'8-10',rest:90,note:'8-10 ripetizioni, senza rimbalzo; fermati con 1-2 ripetizioni in riserva.'},
+  {id:'e13',n:'Alzate laterali ai cavi',s:4,r:'12-15',rest:60,note:'Guida il movimento con i gomiti; fermati circa all'altezza delle spalle, senza slancio.'},
+  {id:'e14',n:'Pushdown cavo con barra',s:3,r:'10-12',rest:60,note:'Gomiti vicini al busto; estendi senza muovere le spalle.'},
   {id:'e15',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Tapis roulant pend. 6-10% vel. 4.5-5 km/h o cyclette'}]},
  {id:'g2',name:'G2 · Schiena & Post. (60\')',ex:[
-  {id:'e21',n:'Lat machine / trazioni',s:4,r:'6-8',rest:120,note:'Piano B: trazioni zavorrate'},
-  {id:'e22',n:'Rematore chest-supported / T-Bar',s:3,r:'8-10',rest:90,note:'Controllo eccentrico 2-3s'},
-  {id:'e23',n:'Reverse pec deck / cavi deltoidi post.',s:4,r:'15-20',rest:60,note:'Ultima: 3-5 parziali in allungamento'},
-  {id:'e24',n:'Curl manubri su panca inclinata',s:3,r:'8-12',rest:60,note:'No slancio'},
+  {id:'e21',n:'Lat machine presa neutra',s:4,r:'6-8',rest:120,note:'Tira i gomiti verso il basso; evita di oscillare e non trasformarla in un rematore.'},
+  {id:'e22',n:'Rematore con petto supportato',s:3,r:'8-10',rest:90,note:'Tira verso il fianco, pausa breve; ritorno controllato in 2-3 secondi.'},
+  {id:'e23',n:'Reverse pec deck',s:4,r:'15-20',rest:60,note:'Apri le braccia senza inarcare la schiena; carico leggero e controllo.'},
+  {id:'e24',n:'Curl manubri su panca inclinata',s:3,r:'8-12',rest:60,note:'Braccia ferme, estendi bene in basso senza forzare il gomito.'},
   {id:'e25',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Ritmo costante moderato (LISS)'}]},
  {id:'g3',name:'G3 · Gambe & Core (60\')',ex:[
-  {id:'e31',n:'Hack squat / Squat bilanciere',s:4,r:'6-8',rest:120,note:'Piano B: pressa orizzontale'},
-  {id:'e32',n:'Pressa 45°',s:3,r:'10-12',rest:90,note:'Piedi medi/bassi per quadricipiti'},
-  {id:'e33',n:'Leg curl sdraiato o seduto',s:3,r:'10-12',rest:75,note:'Ultima serie: drop set -20%'},
-  {id:'e34',n:'Calf machine in piedi',s:3,r:'12-15',rest:60,note:'Pausa 2s in basso'},
-  {id:'e35',n:'Crunch al cavo alto',s:3,r:'12-15',rest:45,note:'Flessione controllata del tronco'},
+  {id:'e31',n:'Hack squat',s:4,r:'6-8',rest:120,note:'Scendi fin dove mantieni bacino e schiena aderenti allo schienale.'},
+  {id:'e32',n:'Stacco rumeno con manubri',s:3,r:'10-12',rest:90,note:'Spingi indietro il bacino, ginocchia morbide; manubri vicini alle gambe e schiena neutra. Fermati quando senti allungare i femorali.'},
+  {id:'e33',n:'Leg curl seduto',s:3,r:'10-12',rest:75,note:'Bacino fermo; fletti le ginocchia senza slancio e controlla il ritorno.'},
+  {id:'e34',n:'Calf machine in piedi',s:3,r:'12-15',rest:60,note:'ROM completo e controllato; breve pausa in allungamento e in contrazione.'},
+  {id:'e35',n:'Crunch al cavo alto',s:3,r:'12-15',rest:45,note:'Avvicina coste e bacino; non tirare con le braccia.'},
   {id:'e36',n:'Cardio · Cyclette defaticante',s:1,r:'10 min',rest:60,note:'Ritmo leggero per sciogliere le gambe'}]},
  {id:'g4',name:'G4 · Spalle 3D & Petto (60\')',ex:[
-  {id:'e41',n:'Shoulder press machine / military',s:4,r:'6-8',rest:120,note:'Gomiti a ~30-45°'},
-  {id:'e42',n:'Alzate laterali manubri',s:4,r:'12-15',rest:60,note:'Ultima: rest-pause 20s a cedimento'},
-  {id:'e43',n:'Panca piana o dip zavorrati',s:3,r:'8-10',rest:90,note:'Richiamo petto/tricipiti'},
-  {id:'e44',n:'Face pull ai cavi',s:3,r:'15',rest:45,note:'Rotazione esterna finale'},
-  {id:'e45',n:'Curl martello + pushdown corda',s:3,r:'10-12',rest:60,note:'Superset controllato'},
+  {id:'e41',n:'Shoulder press machine',s:4,r:'6-8',rest:120,note:'Schiena appoggiata, addome attivo; non inarcare per superare il punto difficile.'},
+  {id:'e42',n:'Alzate laterali con manubri',s:4,r:'12-15',rest:60,note:'Gomiti morbidi, salita controllata; evita slancio e shrug.'},
+  {id:'e43',n:'Panca piana con manubri',s:3,r:'8-10',rest:90,note:'Seconda esposizione del petto: scapole stabili e traiettoria controllata.'},
+  {id:'e44',n:'Face pull ai cavi con corda',s:3,r:'15',rest:45,note:'Tira la corda verso fronte/occhi, gomiti aperti; termina con rotazione esterna senza inarcare.'},
+  {id:'e45',n:'Superset: curl martello + estensioni tricipiti sopra la testa al cavo',s:3,r:'10-12',rest:60,note:'Alterna i due esercizi senza slancio; nell'estensione mantieni i gomiti orientati in avanti.'},
   {id:'e46',n:'Cardio · Camminata in pendenza',s:1,r:'12 min',rest:60,note:'Tapis roulant pend. 6-10% vel. 4.5-5 km/h'}]}
 ];
 
